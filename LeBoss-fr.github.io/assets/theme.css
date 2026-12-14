@@ -1,0 +1,88 @@
+/* Généré depuis tokens.json du design system Aluma UI */
+:root, [data-theme="nuit"] {
+  --noir: #000000;
+  --rouge: #ff0000;
+  --rouge-texte: #ff0000;
+  --rouge-halo: rgba(255, 0, 0, 0.28);
+  --marque: #b3373c;
+  --rouge-profond: #4a0810;
+  --fond: #000000;
+  --fond-halo: #1f050b;
+  --verre: rgba(10, 10, 14, 0.66);
+  --surface-100: #0c0c0e;
+  --surface-200: #16161a;
+  --ligne: #2a2a30;
+  --acier: #3a3a42;
+  --encre: #f2f0ed;
+  --encre-muette: #9a9a9f;
+  --carte-eau: #0f2a36;
+  --carte-terre: #2a2620;
+  --carte-foret: #1f3a28;
+  --carte-relief: #5a4c36;
+  --carte-glacier: #e2ebef;
+  --carte-ville: #4a3422;
+  --carte-route: #b09a76;
+  --carte-autoroute: #e8973c;
+  --trajet: #1c2f8f;
+  --trajet-bord: #dbe4ff;
+  --trajet-lueur: rgba(80, 120, 255, 0.55);
+  --maison-actif: #ffb347;
+  --maison-capteur: #7fb2ff;
+  --papier: #f7f5f1;
+  --papier-encre: #1b1a18;
+  --halo-rouge: 0 0 24px rgba(255, 0, 0, 0.45);
+  --ombre-panneau: 0 16px 48px rgba(0, 0, 0, 0.7);
+}
+[data-theme="jour"] {
+  --noir: #000000;
+  --rouge: #ff0000;
+  --rouge-texte: #c80000;
+  --rouge-halo: rgba(255, 0, 0, 0.16);
+  --marque: #7a2329;
+  --rouge-profond: #ffd9d6;
+  --fond: #f4f2ef;
+  --fond-halo: #fde4df;
+  --verre: rgba(255, 255, 255, 0.72);
+  --surface-100: #ffffff;
+  --surface-200: #ebe8e4;
+  --ligne: #d6d1ca;
+  --acier: #b9b4ad;
+  --encre: #0b0b0c;
+  --encre-muette: #55555a;
+  --carte-eau: #a9c8d2;
+  --carte-terre: #ede6d8;
+  --carte-foret: #c6d8bc;
+  --carte-relief: #cdb894;
+  --carte-glacier: #ffffff;
+  --carte-ville: #e6cfb1;
+  --carte-route: #9c8058;
+  --carte-autoroute: #d0781a;
+  --trajet: #1a2a7a;
+  --trajet-bord: #ffffff;
+  --trajet-lueur: rgba(40, 70, 200, 0.3);
+  --maison-actif: #b85c00;
+  --maison-capteur: #2756c5;
+  --papier: #ffffff;
+  --papier-encre: #1b1a18;
+  --halo-rouge: 0 0 24px rgba(255, 0, 0, 0.45);
+  --ombre-panneau: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-marque: 'Aluma', 'Space Grotesk', sans-serif;
+  --font-projet: 'Cinzel', Georgia, serif;
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-6: 24px;
+  --espace-8: 32px;
+  --espace-12: 48px;
+  --rayon-0: 0px;
+  --rayon-s: 4px;
+  --rayon-m: 10px;
+  --rayon-plein: 999px;
+}
+html,body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--font-sans);}

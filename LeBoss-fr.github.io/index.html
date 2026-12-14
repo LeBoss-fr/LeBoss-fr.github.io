@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghislain Huot-Marchand · Élève ingénieur EPF</title>
+<meta name="description" content="CV en ligne de Ghislain Huot-Marchand, élève ingénieur à l'EPF : parcours, compétences, Project Aluma (assistant IA 100 % local) et contact.">
+<style>
+  :root{
+    --noir:#000; --blanc:#f5f5f5; --pur:#fff; --nuit:#1a2b5c; --nuit-clair:#9fb3e6;
+    --surface:#0b1228; --ligne:#ffffff1f; --muet:#a8adbb;
+    --rayon:18px; --max:1120px;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--noir);color:var(--blanc);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--pur)} a:hover{color:var(--nuit-clair)}
+  ::selection{background:var(--nuit);color:#fff}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Navigation */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:#000000b3;border-bottom:1px solid var(--ligne);transition:transform .35s ease}
+  header.cache{transform:translateY(-100%)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;font-size:.95rem}
+  .liens{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .liens a{text-decoration:none;font-size:.9rem;color:var(--muet);transition:color .2s}
+  .liens a:hover,.liens a.actif{color:var(--pur)}
+  .burger{display:none;background:none;border:1px solid var(--ligne);color:#fff;border-radius:10px;padding:8px 12px;font-size:1rem}
+  @media (max-width:820px){
+    .burger{display:block}
+    .liens{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#000;border-bottom:1px solid var(--ligne);display:none}
+    .liens.ouvert{display:flex}
+    .liens a{display:block;padding:14px 24px}
+  }
+
+  /* Héros */
+  .hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+  .halo{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#1a2b5c66 0%,transparent 60%);top:-300px;right:-300px;filter:blur(10px);animation:flotte 14s ease-in-out infinite alternate;pointer-events:none}
+  .halo.b{left:-400px;bottom:-500px;top:auto;right:auto;animation-duration:18s}
+  @keyframes flotte{to{transform:translate(-80px,60px) scale(1.1)}}
+  .tag{display:inline-block;color:var(--nuit-clair);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:600}
+  h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;margin:.3em 0 .25em;font-weight:800;letter-spacing:-.02em}
+  h1 .ligne{display:block;overflow:hidden}
+  h1 .ligne span{display:block;transform:translateY(110%);animation:monte .9s cubic-bezier(.2,.7,.2,1) forwards}
+  h1 .ligne:nth-child(2) span{animation-delay:.12s}
+  @keyframes monte{to{transform:none}}
+  .accroche{font-size:clamp(1.05rem,2vw,1.3rem);color:#d9dbe2;max-width:720px}
+  .boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .25s,background .25s,color .25s,border-color .25s}
+  .btn.plein{background:var(--nuit);color:#fff}
+  .btn.plein:hover{background:#fff;color:#000;transform:translateY(-2px)}
+  .btn.vide{border:1px solid #ffffff59;color:#fff}
+  .btn.vide:hover{background:#fff;color:#000;transform:translateY(-2px)}
+  .defile{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muet);letter-spacing:.2em;text-transform:uppercase}
+  .defile::after{content:"";display:block;width:1px;height:40px;background:linear-gradient(var(--nuit-clair),transparent);margin:10px auto 0;animation:goutte 1.8s ease-in-out infinite}
+  @keyframes goutte{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  section{padding:110px 0;position:relative}
+  h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:.35em 0 .6em;letter-spacing:-.01em}
+  h3{margin:.2em 0 .5em;font-size:1.2rem}
+  p{margin:0 0 1em}
+  .muet{color:var(--muet)}
+
+  /* Apparition au défilement */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.vu{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+  /* Cartes */
+  .grille{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .carte{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;position:relative;overflow:hidden}
+  .carte::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#9fb3e61f,transparent 40%);opacity:0;transition:opacity .3s}
+  .carte:hover{transform:translateY(-6px);border-color:var(--nuit-clair);box-shadow:0 18px 50px #1a2b5c80}
+  .carte:hover::before{opacity:1}
+  .carte.nuit{background:var(--nuit);border-color:transparent}
+  .carte ul{margin:0;padding-left:1.1em}.carte li{margin:.35em 0}
+
+  /* Vidéo */
+  .video{aspect-ratio:16/9;width:100%;border-radius:var(--rayon);overflow:hidden;border:1px solid var(--ligne);box-shadow:0 30px 80px #1a2b5c66;background:#050505}
+  .video iframe{width:100%;height:100%;border:0}
+
+  /* Chiffres */
+  .chiffres{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:40px 0}
+  .chiffre{background:var(--nuit);border-radius:var(--rayon);padding:24px}
+  .chiffre b{display:block;font-size:2.2rem;line-height:1.1;font-weight:800}
+  .chiffre span{font-size:.88rem;color:#d4daf0}
+
+  /* Démos Aluma (intégration fournie) */
+  .aluma-demo{position:relative;width:100%;max-width:calc(var(--w) * 1px);aspect-ratio:var(--w) / var(--h);overflow:hidden;border-radius:14px;border:1px solid #2a2a30;background:#000}
+  .aluma-demo iframe{position:absolute;top:0;left:0;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);border:0;transform-origin:0 0;transform:scale(var(--echelle,1))}
+  .legende{color:var(--muet);font-size:.85rem;margin:10px 0 0}
+  .demos{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:28px}
+
+  /* Frise */
+  .frise{border-left:2px solid var(--nuit);margin-left:6px;padding-left:28px}
+  .etape{position:relative;margin-bottom:34px}
+  .etape::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:#000;border:2px solid var(--nuit-clair)}
+  .date{color:var(--nuit-clair);font-size:.85rem;font-weight:600}
+
+  /* Puces */
+  .puces{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .puce{border:1px solid var(--ligne);border-radius:999px;padding:7px 14px;font-size:.85rem;color:#dfe3ee;transition:background .25s,border-color .25s}
+  .puce:hover{background:var(--nuit);border-color:var(--nuit)}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ligne);vertical-align:top}
+  th{color:var(--nuit-clair);font-weight:600}
+  td:first-child{white-space:nowrap;color:#fff;font-weight:600}
+  @media (max-width:600px){td:first-child{white-space:normal}}
+
+  .contact{text-align:center;background:linear-gradient(180deg,#000,#0b1228)}
+  footer{border-top:1px solid var(--ligne);padding:28px 0;color:var(--muet);font-size:.85rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+  #progres{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--nuit),var(--nuit-clair));z-index:60}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none} h1 .ligne span{transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progres"></div>
+
+<header id="entete">
+  <nav class="wrap">
+    <a class="logo" href="#accueil">G. Huot-Marchand</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul class="liens">
+      <li><a href="#apropos">Moi</a></li>
+      <li><a href="#aluma">Project Aluma</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#interets">Centres d'intérêt</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ACCUEIL -->
+  <section class="hero" id="accueil">
+    <div class="halo"></div><div class="halo b"></div>
+    <div class="wrap" style="position:relative">
+      <span class="tag">Élève ingénieur · EPF · 1ʳᵉ année</span>
+      <h1><span class="ligne"><span>Ghislain</span></span><span class="ligne"><span>Huot-Marchand</span></span></h1>
+      <p class="accroche rv vu">Futur ingénieur passionné par les infrastructures informatiques et l'intelligence artificielle. Je recherche un stage ouvrier de quatre semaines minimum, entre le 15 juin et le 15 août.</p>
+      <div class="boutons">
+        <a class="btn plein" href="#contact">Me contacter</a>
+        <a class="btn vide" href="files/CV_Huot-Marchand_Ghislain.pdf" download>Télécharger mon CV</a>
+        <a class="btn vide" href="https://ghislainhuotmarchand.wordpress.com/" target="_blank" rel="noopener">Mon site WordPress ↗</a>
+      </div>
+    </div>
+    <div class="defile">Défiler</div>
+  </section>
+
+  <!-- VIDÉO -->
+  <section id="video" style="padding-top:0">
+    <div class="wrap">
+      <div class="video rv">
+        <iframe src="https://www.youtube-nocookie.com/embed/Aq5WXmQQooo" title="Vidéo de présentation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="wrap">
+      <span class="tag rv">À propos</span>
+      <h2 class="rv">Qui suis-je ?</h2>
+      <div class="grille">
+        <div class="rv">
+          <p>Actuellement élève ingénieur en première année du cycle ingénieur à l'EPF, j'ai choisi cette formation pour son approche à la fois scientifique et concrète des métiers de l'ingénierie.</p>
+          <p>Titulaire d'un baccalauréat général obtenu avec mention Assez Bien en option Européenne, je m'intéresse particulièrement aux infrastructures informatiques, à l'intelligence artificielle et à la modélisation 3D.</p>
+        </div>
+        <div class="carte nuit rv d1">
+          <span class="tag" style="color:#cfd9f5">Projet professionnel</span>
+          <h3 style="margin-top:.5em">Réseaux, infrastructures et IA</h3>
+          <p style="margin:0">Mon objectif est de devenir ingénieur et de travailler sur des réseaux et des infrastructures informatiques complexes, dans le monde émergent et en constante évolution de l'intelligence artificielle.</p>
+        </div>
+      </div>
+      <div class="grille" style="margin-top:20px">
+        <div class="carte rv"><span class="tag">Type</span><h3>Stage ouvrier</h3><p class="muet" style="margin:0">Une première expérience opérationnelle, au plus près du terrain.</p></div>
+        <div class="carte rv d1"><span class="tag">Durée</span><h3>4 semaines minimum</h3><p class="muet" style="margin:0">Pleinement disponible sur les deux mois.</p></div>
+        <div class="carte rv d2"><span class="tag">Période</span><h3>15 juin – 15 août</h3><p class="muet" style="margin:0">Démarrage flexible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUMA -->
+  <section id="aluma">
+    <div class="wrap">
+      <span class="tag rv">Projet phare · IA 100 % locale</span>
+      <h2 class="rv">Project Aluma</h2>
+      <p class="accroche rv">Un assistant IA personnel, autonome, vocal et bilingue, qui fonctionne entièrement sur mon ordinateur : sans cloud, sans abonnement, et sans qu'aucune donnée ne quitte la machine.</p>
+
+      <div class="aluma-demo rv" style="--w:960; --h:288; margin-top:28px">
+        <iframe src="demos/Cover.html" loading="lazy" title="Couverture d'Aluma"></iframe>
+      </div>
+
+      <div class="chiffres">
+        <div class="chiffre rv"><b data-compte="100" data-suffixe=" %">100 %</b><span>local, sur une carte graphique grand public de 8 Go</span></div>
+        <div class="chiffre rv d1"><b data-compte="3600" data-suffixe="+">3 600+</b><span>tests automatisés</span></div>
+        <div class="chiffre rv d2"><b>19 / 20</b><span>demandes réussies avec les agents spécialisés, contre 14 / 20 sans</span></div>
+        <div class="chiffre rv d3"><b>6 min 18 s</b><span>pour produire un document sourcé de 4 420 mots</span></div>
+      </div>
+
+      <div class="grille">
+        <div class="rv">
+          <h3>Un assistant qui mène un projet de bout en bout</h3>
+          <p>À partir d'une simple demande, Aluma propose un plan avec une estimation du temps. Une fois le plan validé, il recherche l'information sur le web, rédige, illustre, relit son propre travail et livre un fichier final unique, avec ses sources.</p>
+        </div>
+        <div class="rv d1">
+          <h3>Pourquoi ce projet</h3>
+          <p>Les assistants grand public transmettent les données à des serveurs distants et dépendent d'un abonnement. J'ai voulu démontrer qu'un agent autonome, fiable et sécurisé peut fonctionner sur une machine grand public. Cela demande un important travail d'ingénierie autour du modèle.</p>
+        </div>
+      </div>
+
+      <h3 class="rv" style="margin-top:40px">Ce qu'Aluma sait faire</h3>
+      <div class="grille">
+        <div class="carte rv"><h3>🧠 Projets autonomes</h3><ul><li>Documents Word complets et sourcés</li><li>Vidéos montées plan par plan</li><li>Nouvelles versions sans écraser l'original</li><li>Contrôle qualité automatique</li></ul></div>
+        <div class="carte rv d1"><h3>🎙️ Voix bilingue</h3><ul><li>Écoute continue, suppression d'écho</li><li>Interruption à la voix</li><li>« Switch to English »</li><li>Aucun enregistrement conservé</li></ul></div>
+        <div class="carte rv d2"><h3>🎨 Atelier créatif</h3><ul><li>Images, vidéos 1920 × 1088</li><li>Objets 3D</li><li>Pilotage par ComfyUI</li></ul></div>
+        <div class="carte rv d3"><h3>🤖 Agents spécialisés</h3><ul><li>Agents « atelier » et « code »</li><li>Code exécuté dans un bac à sable Docker isolé</li></ul></div>
+      </div>
+
+      <h3 class="rv" style="margin-top:56px">L'interface : design system « Aluma UI »</h3>
+      <p class="muet rv">Démos animées, directement issues du design system de l'application.</p>
+      <div class="demos">
+        <div class="rv"><div class="aluma-demo" style="--w:960; --h:640"><iframe src="demos/VoiceOrb.html" loading="lazy" title="Les cinq états de l'avatar"></iframe></div><p class="legende">L'avatar : cinq états (repos, écoute, réflexion, tâche, réponse).</p></div>
+        <div class="rv d1"><div class="aluma-demo" style="--w:1000; --h:640"><iframe src="demos/DocReader.html" loading="lazy" title="Lecteur de documents"></iframe></div><p class="legende">Lecteur des documents produits, avec versions et sources.</p></div>
+        <div class="rv"><div class="aluma-demo" style="--w:1100; --h:720"><iframe src="demos/Weather.html" loading="lazy" title="Widget météo"></iframe></div><p class="legende">Widgets météo, thèmes Nuit et Jour.</p></div>
+        <div class="rv d1"><div class="aluma-demo" style="--w:1000; --h:580"><iframe src="demos/Widget.html" loading="lazy" title="Widgets"></iframe></div><p class="legende">Widgets déplaçables : agenda, dépenses, photos, budget.</p></div>
+        <div class="rv"><div class="aluma-demo" style="--w:960; --h:300"><iframe src="demos/TranscriptBar.html" loading="lazy" title="Barre de transcription"></iframe></div><p class="legende">Réponse lue au fil de l'écriture.</p></div>
+        <div class="rv d1"><div class="aluma-demo" style="--w:960; --h:280"><iframe src="demos/CoinFlip.html" loading="lazy" title="Pile ou face"></iframe></div><p class="legende">Petit widget pile ou face, tiré par Python.</p></div>
+      </div>
+
+      <div class="grille" style="margin-top:56px">
+        <div class="rv">
+          <span class="tag">Fil rouge</span>
+          <h3>La sécurité dès la conception</h3>
+          <ul>
+            <li><b>Le modèle propose, Python décide</b> : l'orchestrateur vérifie les permissions avant toute exécution.</li>
+            <li><b>Plans fermés et vérifiés</b> par empreinte avant chaque étape.</li>
+            <li><b>Protection contre l'injection de prompt</b> : les contenus extérieurs sont des données, jamais des ordres.</li>
+            <li>Permissions par niveau, confirmations, liste blanche, journal des actions.</li>
+            <li><b>Dix interdits stricts</b>, chacun vérifié par un test automatisé.</li>
+          </ul>
+        </div>
+        <div class="rv d1">
+          <span class="tag">Sous le capot</span>
+          <h3>Architecture technique</h3>
+          <table>
+            <tr><th>Domaine</th><th>Technologies</th></tr>
+            <tr><td>Modèles</td><td>LM Studio, Qwen3-VL 8B, Gemma, Qwen3.5-2B</td></tr>
+            <tr><td>Orchestrateur</td><td>Python 3.12 asynchrone, uv, Pydantic, SQLite</td></tr>
+            <tr><td>Recherche</td><td>SearXNG auto-hébergé (Docker), trafilatura</td></tr>
+            <tr><td>Médias</td><td>ComfyUI (FLUX, LTX-Video, TRELLIS), ffmpeg</td></tr>
+            <tr><td>Voix</td><td>faster-whisper, Kyutai Pocket TTS, Silero VAD</td></tr>
+            <tr><td>Interface</td><td>pywebview, Capacitor (Android)</td></tr>
+            <tr><td>Qualité</td><td>Pytest, plus de 3 600 tests</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="boutons rv" style="margin-top:36px">
+        <a class="btn plein" href="https://ghislainhuotmarchand.wordpress.com/projets/project-aluma/" target="_blank" rel="noopener">Présentation complète du projet ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="wrap">
+      <span class="tag rv">Savoir-faire</span>
+      <h2 class="rv">Compétences</h2>
+      <div class="grille">
+        <div class="carte nuit rv"><h3>Intelligence artificielle</h3><ul><li>Agents IA et orchestration</li><li>LLM et appels d'outils</li><li>IA générative : image, vidéo, 3D</li><li>Audio temps réel</li></ul></div>
+        <div class="carte nuit rv d1"><h3>Développement et systèmes</h3><ul><li>Python asynchrone</li><li>Docker, services auto-hébergés</li><li>Sécurité applicative</li><li>Tests automatisés, Git</li></ul></div>
+        <div class="carte rv d2"><h3>Modélisation 3D</h3><ul><li>CATIA (2025)</li><li>Blender (2024)</li></ul></div>
+        <div class="carte rv d3"><h3>Bureautique et design</h3><ul><li>Word, Excel, PowerPoint</li><li>GIMP, Canva</li></ul></div>
+      </div>
+      <h3 class="rv" style="margin-top:40px">Langues</h3>
+      <div class="puces rv">
+        <span class="puce">Français · langue maternelle</span>
+        <span class="puce">Anglais · B2, diplôme de Cambridge (2025)</span>
+        <span class="puce">Chinois · niveau lycée (2019 – 2025)</span>
+      </div>
+      <h3 class="rv" style="margin-top:32px">Qualités</h3>
+      <div class="puces rv">
+        <span class="puce">Pédagogie</span><span class="puce">Engagement</span><span class="puce">Curiosité</span><span class="puce">Rigueur</span><span class="puce">Autonomie</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="wrap grille" style="align-items:start">
+      <div>
+        <span class="tag rv">Formation</span>
+        <h2 class="rv">Parcours</h2>
+        <div class="frise">
+          <div class="etape rv"><div class="date">En cours</div><h3>EPF – École d'ingénieurs</h3><p class="muet">Cycle ingénieur · 1ʳᵉ année (Bac+1)</p></div>
+          <div class="etape rv d1"><div class="date">Baccalauréat</div><h3>Baccalauréat général</h3><p class="muet">Mention Assez Bien · Option Européenne</p></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag rv">Expériences</span>
+        <h2 class="rv">Engagements</h2>
+        <div class="frise">
+          <div class="etape rv"><div class="date">Depuis 2025</div><h3>Cours particuliers</h3><p class="muet">Accompagnement scolaire d'élèves de collège.</p></div>
+          <div class="etape rv d1"><div class="date">2019 – 2025</div><h3>Engagement citoyen</h3><p class="muet">Éco-délégué et membre de plusieurs clubs au collège et au lycée.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRES D'INTÉRÊT -->
+  <section id="interets">
+    <div class="wrap">
+      <span class="tag rv">En dehors des cours</span>
+      <h2 class="rv">Centres d'intérêt</h2>
+      <div class="grille">
+        <div class="carte rv"><h3>💻 Informatique</h3><p class="muet" style="margin:0">Un domaine que j'explore au quotidien, notamment à travers Project Aluma.</p></div>
+        <div class="carte rv d1"><h3>📷 Photographie</h3><p class="muet" style="margin:0">Le sens de l'observation, du cadrage et du détail.</p></div>
+        <div class="carte rv d2"><h3>🎧 Musique</h3><p class="muet" style="margin:0">DJ amateur : créativité et précision dans l'enchaînement.</p></div>
+        <div class="carte rv d3"><h3>🧗 Escalade</h3><p class="muet" style="margin:0">Concentration, gestion de l'effort et persévérance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="tag rv">Échangeons</span>
+      <h2 class="rv">Me contacter</h2>
+      <p class="accroche rv" style="margin:0 auto 1em">Je me tiens à votre entière disposition pour tout échange concernant une proposition de stage.</p>
+      <div class="boutons rv" style="justify-content:center">
+        <a class="btn plein" href="mailto:ghislain.huotmarchand@epfedu.fr">ghislain.huotmarchand@epfedu.fr</a>
+        <a class="btn vide" href="tel:+33749364991">+33 7 49 36 49 91</a>
+        <a class="btn vide" href="https://www.linkedin.com/in/ghislainhuot-marchand-3839a03a7" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn vide" href="https://github.com/LeBoss-fr" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ghislain Huot-Marchand</span>
+    <span><a href="https://ghislainhuotmarchand.wordpress.com/" target="_blank" rel="noopener">Site WordPress</a> · <a href="https://ghislainhuotmarchand.wordpress.com/mentions-legales/" target="_blank" rel="noopener">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Apparition au défilement
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+  // Compteurs animés
+  var co = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, fin = +el.dataset.compte, suf = el.dataset.suffixe || '', t0 = null;
+      function pas(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), v = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v.toLocaleString('fr-FR') + suf; if (p < 1) requestAnimationFrame(pas); }
+      requestAnimationFrame(pas); co.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-compte]').forEach(function (el) { co.observe(el); });
+
+  // Halo qui suit la souris sur les cartes
+  document.querySelectorAll('.carte').forEach(function (c) {
+    c.addEventListener('pointermove', function (ev) { var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); c.style.setProperty('--my', (ev.clientY - r.top) + 'px'); });
+  });
+
+  // Barre de progression, en-tête qui se cache, lien actif
+  var entete = document.getElementById('entete'), barre = document.getElementById('progres'), dernier = 0;
+  var liens = [].slice.call(document.querySelectorAll('.liens a'));
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    barre.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+    entete.classList.toggle('cache', y > dernier && y > 200); dernier = y;
+    var courant = null;
+    liens.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * .4) courant = a; });
+    liens.forEach(function (a) { a.classList.toggle('actif', a === courant); });
+  }, { passive: true });
+
+  // Menu mobile
+  var burger = document.querySelector('.burger'), menu = document.querySelector('.liens');
+  burger.addEventListener('click', function () { var o = menu.classList.toggle('ouvert'); burger.setAttribute('aria-expanded', o); });
+  menu.addEventListener('click', function () { menu.classList.remove('ouvert'); burger.setAttribute('aria-expanded', false); });
+
+  // Mise à l'échelle des démos Aluma
+  function ajuster(cadre) { var w = parseFloat(getComputedStyle(cadre).getPropertyValue('--w')); cadre.style.setProperty('--echelle', cadre.clientWidth / w); }
+  var cadres = document.querySelectorAll('.aluma-demo');
+  var ro = new ResizeObserver(function (es) { es.forEach(function (e) { ajuster(e.target); }); });
+  cadres.forEach(function (c) { ajuster(c); ro.observe(c); });
+})();
+</script>
+</body>
+</html>

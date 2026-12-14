@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aluma — Carte et globe</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<style>html,body{overflow:hidden}</style>
+</head>
+<body>
+<!-- Taille d'origine de la preview : 1100 x 560 px -->
+<script src="../assets/bundle.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<div id="root" style="height:560px;padding:0;background:var(--fond)"></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+  var view = Aluma.MapView.mount(document.getElementById('root'), { autoFly: 2500 });
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+    .then(function (r) { return r.json(); })
+    .then(function (topo) { Aluma.MapView.setLand(Aluma.MapStyle.fromTopo(topo, 'countries')); })
+    .catch(function () {});
+</script>
+
+</body>
+</html>
