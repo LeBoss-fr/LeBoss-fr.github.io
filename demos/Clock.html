@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aluma — Horloge</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<style>html,body{overflow:hidden}</style>
+</head>
+<body>
+<!-- Taille d'origine de la preview : 900 x 240 px -->
+<script src="../assets/bundle.js"></script>
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--fond)">
+  <div id="a" style="position:relative;width:340px"></div>
+  <div id="b" style="padding:20px"></div>
+</div>
+<script>
+  Aluma.Widget.mount(document.getElementById('a'), { type: 'clock', title: 'Horloge', alarm: '7 h 15' });
+  Aluma.Clock.mount(document.getElementById('b'), { alarm: '7 h 15' });
+</script>
+
+</body>
+</html>
