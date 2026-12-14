@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aluma — Interface complète</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<style>html,body{overflow:hidden}</style>
+</head>
+<body>
+<!-- Taille d'origine de la preview : 1280 x 760 px -->
+<script src="../assets/bundle.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module">import * as THREE from 'three'; window.THREE = THREE;</script>
+<div id="root" style="height:760px"></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+  Aluma.AssistantScreen.mount(document.getElementById('root'), {});
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+    .then(function (r) { return r.json(); })
+    .then(function (topo) { Aluma.MapView.setLand(Aluma.MapStyle.fromTopo(topo, 'countries')); })
+    .catch(function () {});
+</script>
+
+</body>
+</html>

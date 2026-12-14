@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aluma — Widget météo</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<style>html,body{overflow:hidden}</style>
+</head>
+<body>
+<!-- Taille d'origine de la preview : 1100 x 720 px -->
+<script src="../assets/bundle.js"></script>
+<div id="root" style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--fond)">
+  <div id="a" style="position:relative;width:330px"></div>
+  <div data-theme="jour" style="background:var(--fond);padding:12px;margin:-12px;border-radius:12px"><div id="b" style="position:relative;width:330px"></div></div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div id="c" style="position:relative;width:300px"></div>
+    <div id="d" style="position:relative;width:300px"></div>
+  </div>
+</div>
+<script>
+  var night = Object.assign({}, Aluma.Weather.demo, { isDay: false, updated: '22:40', now: { temp: -4, code: 1, label: 'Peu nuageux', feels: -8 } });
+  Aluma.Widget.mount(document.getElementById('a'), Object.assign({ type: 'weather', title: 'Météo · Nuit' }, night, { type: 'weather', ndays: 5 }));
+  Aluma.Widget.mount(document.getElementById('b'), { type: 'weather', title: 'Météo · thème Jour', ndays: 5 });
+  Aluma.Widget.mount(document.getElementById('c'), { type: 'weather', title: 'Météo · compacte', compact: true });
+  Aluma.Widget.mount(document.getElementById('d'), { type: 'weather', title: 'Météo', status: 'erreur', error: { last: '13:05', reason: 'OPEN-METEO · DÉLAI DÉPASSÉ (10 S)' } });
+</script>
+
+</body>
+</html>
